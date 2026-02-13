@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Surprise ❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Poppins, sans-serif;
+      background: #f5e8dd;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      font-family: "Great Vibes", cursive;
+      font-size: 2.5rem;
+      color: #ff4d6d;
+    }
+
+    button {
+      border: none;
+      padding: 12px 22px;
+      font-size: 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 8px;
+      transition: 0.3s;
+    }
+
+    .white-box {
+      background: #f7b6c7;
+      padding: 40px 25px;
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      max-width: 420px;
+    }
+
+    .cat-gif {
+      width: 140px;
+      margin-bottom: 15px;
+      background: #fbd0db;
+      padding: 15px;
+      border-radius: 20px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    #yesBtn {
+      background: #ff2e2e;
+      color: white;
+      font-weight: bold;
+      padding: 14px 30px;
+    }
+
+    #noBtn {
+      background: #3d5afe;
+      color: white;
+      font-weight: bold;
+      padding: 14px 30px;
+    }
+
+    .rose {
+      position: absolute;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh)
+      }
+
+      100% {
+        transform: translateY(110vh)
+      }
+    }
+
+    .gift-card {
+      position: relative;
+      background: #fde7ed;
+      border-radius: 25px;
+      width: 280px;
+      padding: 30px;
+      margin: 15px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .gift-card:hover {
+      transform: scale(1.05);
+    }
+
+    .gift-gif {
+      width: 150px;
+      height: 150px;
+      margin-bottom: 15px;
+      object-fit: contain;
+    }
+
+    .quiz-box {
+      background: #f9c6d4;
+      padding: 25px;
+      border-radius: 22px;
+      max-width: 480px;
+      width: 90%;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .quiz-option {
+      background: white;
+      color: #333;
+      display: block;
+      margin: 10px auto;
+      width: 90%;
+      font-weight: 500;
+    }
+
+    .quiz-option.disabled {
+      background: #ff5c8a;
+      color: white;
+    }
+
+    .feedback {
+      font-size: 14px;
+      color: #ff4d6d;
+      min-height: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feedback img {
+      width: 120px;
+      margin-bottom: 10px;
+    }
+
+    .envelope {
+      font-size: 180px;
+      cursor: pointer;
+      animation: float 2s infinite ease-in-out;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+    }
+
+    .letter-text {
+      max-width: 450px;
+      font-size: 18px;
+      background: #fff6dc;
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      max-width: 1100px;
+      padding: 10px;
+    }
+
+    .memory-card {
+      width: 280px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .memory-inner {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .memory-card.revealed .memory-inner {
+      transform: rotateY(180deg);
+    }
+
+    .memory-front,
+    .memory-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      backface-visibility: hidden;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .memory-front {
+      background: #ffd6e0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+    }
+
+    .memory-back {
+      transform: rotateY(180deg);
+      background: white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .memory-back img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+    }
+
+    .memory-caption {
+      font-size: 14px;
+      padding: 12px 15px;
+      color: #5c2c38;
+      font-weight: 500;
+      background: white;
+    }
+
+    .back-btn {
+      background: #ff4d6d;
+      color: white;
+      margin-top: 20px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .white-box {
+        max-width: 90%;
+        padding: 30px 20px;
+      }
+
+      .memory-card {
+        width: 260px;
+      }
+
+      .memory-inner {
+        height: 350px;
+      }
+
+      .memory-back img {
+        height: 295px;
+      }
+
+      .gallery {
+        gap: 15px;
+        max-width: 100%;
+      }
+
+      .letter-text {
+        font-size: 16px;
+        padding: 20px;
+      }
+
+      .quiz-box {
+        max-width: 90%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .memory-card {
+        width: 240px;
+      }
+
+      .memory-inner {
+        height: 330px;
+      }
+
+      .memory-back img {
+        height: 275px;
+      }
+
+      .gallery {
+        gap: 12px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section id="proposal">
+    <div class="white-box">
+      <img id="catGif" class="cat-gif"
+        src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExeWpsMzh4aDNsemk1NmYxdXRmNzFheTAxaDU1aHVoemVnNXp5empjdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/TjSPQgowhhJdHgvnwA/giphy.gif" />
+      <h1 style="color:#3a1d2e">Will you be my valentine? 🥺?</h1>
+      <p style="font-size:14px;color:#5c3a46">I want to spend every single second of
+        it with you.</p>
+      <button id="yesBtn">Yes ❤️</button>
+      <button id="noBtn">No 💔</button>
+    </div>
+  </section>
+
+  <section id="valentineIntro" style="display:none">
+    <div class="white-box">
+      <img class="cat-gif"
+        src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdG9yajZ1bXJxN214NDBmMTE3MHUyYnJydGttbnNseTVucjd5N3k1cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/pAHAgWYYjWIE9DNLcC/giphy.gif" />
+      <h1>Happy Valentine Day Baby! 💍</h1>
+      <p style="color:#5c3a46">Ofcourse I Knew You Will Say Yes ❤️</p>
+      <button id="openGiftsBtn">See My Gifts →</button>
+    </div>
+  </section>
+
+  <section id="giftMenu" style="display:none">
+    <h1 style="color:#5c2c38">Something for You</h1>
+
+    <div class="gift-card" onclick="openGift(1)">
+      <img class="gift-gif"
+        src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Z3pjbHByZDdrbzN3dDFyOGlxbjlna3M4eTV0aGZpazE2ZW1nbzI4cCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/ZNpkkKRhYiHeIoavCb/giphy.gif" />
+      <h3>GIFT 1</h3>
+    </div>
+
+    <div class="gift-card" onclick="openGift(2)">
+      <img class="gift-gif"
+        src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Z3pjbHByZDdrbzN3dDFyOGlxbjlna3M4eTV0aGZpazE2ZW1nbzI4cCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/1yMNGcLFVuXpyDk1aW/giphy.gif" />
+      <h3>GIFT 2</h3>
+    </div>
+
+    <div class="gift-card" onclick="openGift(3)">
+      <img class="gift-gif"
+        src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Z3pjbHByZDdrbzN3dDFyOGlxbjlna3M4eTV0aGZpazE2ZW1nbzI4cCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/9GJccpMzvmItUg61Bs/giphy.gif" />
+      <h3>GIFT 3</h3>
+    </div>
+
+    <button onclick="finalPage()" class="back-btn" id="finalBtn" style="display:none">Final Surprise ❤️</button>
+  </section>
+
+  <section id="gift1" style="display:none">
+    <div class="quiz-box">
+      <h1>Quiz for you 😚</h1>
+      <p id="question"></p>
+      <div id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="back-btn" onclick="finishGift(1)">Back</button>
+    </div>
+  </section>
+
+  <section id="gift2" style="display:none">
+    <h1>A Letter For You 🥺</h1>
+    <div class="envelope" onclick="openLetter()">📩</div>
+
+    <p id="loveMsg" class="letter-text" style="display:none">
+      From the moment you came into my life, everything started feeling brighter, happier, and more meaningful. You are
+      not just my girlfriend, you are my comfort, my safe place, my biggest support, and my happiest thought every
+      single day. I love the way you smile, the way you care, and the way you make even single moments feel so
+      special. Every memory we have created together is something I treasure deeply in my heart. You have stood by me in
+      ways that I never imagined someone could, and I am forever grateful for that. I promise to always try to make you
+      smile, to support your dreams, and to stand beside you in every phase of life. You make my world complete, and I
+      honestly cannot imagine my life without you. Thank you for loving me the way you do and for being the most
+      beautiful part of my life. I love you more than words can ever describe. I Love You So Much Neh. ❤️
+    </p>
+
+    <button class="back-btn" onclick="finishGift(2)">Back</button>
+  </section>
+
+  <section id="gift3" style="display:none">
+    <h1>Our Memories ❤️</h1>
+    <p style="color:#5c2c38">Tap photos to reveal them</p>
+    <div class="gallery">
+
+      <div class="memory-card" onclick="this.classList.toggle('revealed')">
+        <div class="memory-inner">
+          <div class="memory-front">💖</div>
+          <div class="memory-back"><img
+              src="https://drive.google.com/thumbnail?id=17JfuIlB4FZUwsK1tIIETQ5xtXtsKj6hP&sz=w1000">
+            <div class="memory-caption">Our 1st Date ❤️</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card" onclick="this.classList.toggle('revealed')">
+        <div class="memory-inner">
+          <div class="memory-front">🚗</div>
+          <div class="memory-back"><img
+              src="https://drive.google.com/thumbnail?id=11ykRMZ0o5ZuMwmF0kWNUVCeKta06rJdf&sz=w1000">
+            <div class="memory-caption">Our 1st Car Trip 🚗</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card" onclick="this.classList.toggle('revealed')">
+        <div class="memory-inner">
+          <div class="memory-front">😤</div>
+          <div class="memory-back"><img
+              src="https://drive.google.com/thumbnail?id=1B05lHdPQSNVwZe-ySPL-jYN_Csj2YQRR&sz=w1000">
+            <div class="memory-caption">Our 1st Fight 😤</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card" onclick="this.classList.toggle('revealed')">
+        <div class="memory-inner">
+          <div class="memory-front">😉</div>
+          <div class="memory-back"><img
+              src="https://drive.google.com/thumbnail?id=1GMfpjy_iRZjBKXqyE9PQtPxtfC4yBpFc&sz=w1000">
+            <div class="memory-caption">Our 1st... 😉</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card" onclick="this.classList.toggle('revealed')">
+        <div class="memory-inner">
+          <div class="memory-front">⭐</div>
+          <div class="memory-back"><img
+              src="https://drive.google.com/thumbnail?id=1JotPnsq9kajCjYq7LZkzBTQE6Z8g4Ko-&sz=w1000">
+            <div class="memory-caption">The Pic That Stole Spotlight ⭐</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card" onclick="this.classList.toggle('revealed')">
+        <div class="memory-inner">
+          <div class="memory-front">🎬</div>
+          <div class="memory-back"><img
+              src="https://drive.google.com/thumbnail?id=1DhUoQzsquodwFwNTMxOfIDMH17DwGwGm&sz=w1000">
+            <div class="memory-caption">First Movie Date 🎬</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card" onclick="this.classList.toggle('revealed')">
+        <div class="memory-inner">
+          <div class="memory-front">🥺</div>
+          <div class="memory-back"><img
+              src="https://drive.google.com/thumbnail?id=1uGdI3CdFtxShpxEDH-OGgO499SKS8npI&sz=w1000">
+            <div class="memory-caption">Long Distance Begins 🥺</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card" onclick="this.classList.toggle('revealed')">
+        <div class="memory-inner">
+          <div class="memory-front">✨</div>
+          <div class="memory-back"><img
+              src="https://drive.google.com/thumbnail?id=1qoM9JNjU4mC7bujB4I3BGwJ8rHWMWSmU&sz=w1000">
+            <div class="memory-caption">And The Story Continues ✨</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card" onclick="this.classList.toggle('revealed')">
+        <div class="memory-inner">
+          <div class="memory-front">💕</div>
+          <div class="memory-back"><img
+              src="https://drive.google.com/thumbnail?id=14RKdcE8NnnAc3HWlXEng0Ozdgo_ZGasm&sz=w1000">
+            <div class="memory-caption">Continues... 💕</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card" onclick="this.classList.toggle('revealed')">
+        <div class="memory-inner">
+          <div class="memory-front">💞</div>
+          <div class="memory-back"><img
+              src="https://drive.google.com/thumbnail?id=1fdjQNYp3ifr4Pz0USEskDEFoAxCkvU0T&sz=w1000">
+            <div class="memory-caption">Continues... 💞</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card" onclick="this.classList.toggle('revealed')">
+        <div class="memory-inner">
+          <div class="memory-front">💗</div>
+          <div class="memory-back"><img
+              src="https://drive.google.com/thumbnail?id=1NDa8bJq-PMlp-df-b-GnWU5o7IbsrcaU&sz=w1000">
+            <div class="memory-caption">Continues... 💗</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-card" onclick="this.classList.toggle('revealed')">
+        <div class="memory-inner">
+          <div class="memory-front">❤️</div>
+          <div class="memory-back"><img
+              src="https://drive.google.com/thumbnail?id=1COTnWesJA3FrwtPubjgffn-HQPF5YTj5&sz=w1000">
+            <div class="memory-caption">We Made It... LOVE YOU ❤️</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <button class="back-btn" onclick="finishGift(3)">Back</button>
+  </section>
+
+  <section id="final" style="display:none">
+    <h1>Happy Valentine's Day ❤️</h1>
+    <p>I Love You So Much 💖</p>
+    <iframe src="https://drive.google.com/file/d/1EyWzbFzSu0xOq29otppA9Ct2HFzQwStz/preview" width="900" height="506"
+      allow="autoplay" style="border:none;border-radius:15px;max-width:95%;" allowfullscreen></iframe>
+    <p style="max-width:400px;color:#5c2c38;margin-top:20px">
+      I Hope You like the video. It took me so much time to make this gift and this video. I hope you like it. ❤️
+    </p>
+  </section>
+
+  <script>
+
+    function createRose() {
+      const rose = document.createElement("div");
+      rose.classList.add("rose");
+      rose.innerHTML = "🌹";
+      rose.style.left = Math.random() * 100 + "vw";
+      rose.style.animationDuration = 2 + Math.random() * 3 + "s";
+      document.getElementById("proposal").appendChild(rose);
+      setTimeout(() => rose.remove(), 5000);
+    }
+    setInterval(createRose, 300);
+
+    const gifs = [
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExeWpsMzh4aDNsemk1NmYxdXRmNzFheTAxaDU1aHVoemVnNXp5empjdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/vFKqnCdLPNOKc/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExeWpsMzh4aDNsemk1NmYxdXRmNzFheTAxaDU1aHVoemVnNXp5empjdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/GAXXHdS0zXawVLOJLY/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExeWpsMzh4aDNsemk1NmYxdXRmNzFheTAxaDU1aHVoemVnNXp5empjdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/y93x7gLXTO5dnSWCEI/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3eTVobDdtM2wzbjNqYnZrOHlzNnAycHR5bjlnZWhhdDNxbTZueGIwaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/haCYYKWRVeilcEL65X/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NjJ6b2UzZzhnZ2x3NHh2ang0ZGRsd2tqYjB6eHFjY3EwZTRpOWQzeiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/efHwZH4DeN9ss/giphy.gif"
+    ];
+
+    let noCount = 0;
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const gif = document.getElementById("catGif");
+
+    const noTexts = ["No 😭", "Are you sure? 🥺", "Think again 😢", "Don't break my heart 💔", "Please say yes 😭", "Last chance 🥹", "You really mean no? 😔", "You cant escape me 😭"];
+
+    noBtn.onclick = function () {
+      noCount++;
+      gif.src = gifs[noCount % gifs.length];
+      noBtn.innerText = noTexts[noCount % noTexts.length];
+      noBtn.style.position = "absolute";
+      noBtn.style.top = Math.random() * 70 + "%";
+      noBtn.style.left = Math.random() * 70 + "%";
+      yesBtn.style.transform = "scale(" + (1 + noCount * 0.35) + ")";
+      if (noCount > 7) { noBtn.style.display = "none"; }
+    };
+
+    yesBtn.onclick = function () { showPage("valentineIntro"); };
+
+    document.getElementById("openGiftsBtn").onclick = function () { showPage("giftMenu"); };
+
+    function showPage(id) {
+      document.querySelectorAll("section").forEach(function (s) { s.style.display = "none"; });
+      document.getElementById(id).style.display = "flex";
+    }
+
+    const quiz = [
+      { q: "Who is the boss?", a: ["Neh ❤️", "Dinu ❤️"], correct: 0 },
+      { q: "Who is wrong in fights?", a: ["Dinu ❤️", "Neh ❤️"], correct: 1 },
+      { q: "Who loves more?", a: ["Neh ❤️", "Dinu ❤️"], correct: 1 },
+      { q: "Who is cuter?", a: ["Neh ❤️", "Dinu ❤️"], correct: 0 },
+      { q: "Who makes the best decisions?", a: ["Neh ❤️", "Dinu ❤️"], correct: 1 },
+      { q: "Who is always right?", a: ["Neh ❤️", "Dinu ❤️"], correct: 0 },
+      { q: "Who deserves all the happiness?", a: ["Neh ❤️", "Dinu ❤️"], correct: 0 },
+      { q: "Who is the most beautiful?", a: ["Neh ❤️", "Dinu ❤️"], correct: 0 }
+    ];
+
+    let current = 0;
+
+    function loadQuestion() {
+      const q = quiz[current];
+      document.getElementById("question").innerText = q.q;
+      const opt = document.getElementById("options");
+      const fb = document.getElementById("feedback");
+      fb.innerHTML = "";
+      opt.innerHTML = "";
+      q.a.forEach(function (text, i) {
+        const btn = document.createElement("button");
+        btn.className = "quiz-option";
+        btn.innerText = text;
+        btn.onclick = function () { answer(i, btn); };
+        opt.appendChild(btn);
+      });
+    }
+
+    function answer(i, btn) {
+      const fb = document.getElementById("feedback");
+      if (i === quiz[current].correct) {
+        fb.innerHTML = '<img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dWU2Y2psdHBvaTVjeHdnbG13dW5zM2Ntd2U0ODNoY2xwNmdpbWR1aiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/LRNxdA0soqs09YWa4F/giphy.gif"/><span>Correct! Obviously ❤️</span>';
+        setTimeout(function () {
+          current++;
+          if (current < quiz.length) { loadQuestion(); }
+          else { finishGift(1); }
+        }, 2800);
+      } else {
+        btn.classList.add("disabled");
+        btn.disabled = true;
+        fb.innerHTML = '<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3lqdzR3MHZocWo5b2tpZGZtdnN5N215bzR2emRibmpnMHo3Y2dtcCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/DzoxoysC8Xne0lK2xq/giphy.gif"/><span>Wrong answer 😤 Try again</span>';
+      }
+    }
+
+    function openGift(n) {
+      showPage("gift" + n);
+      if (n === 1) { current = 0; loadQuestion(); }
+    }
+
+    function openLetter() { document.getElementById("loveMsg").style.display = "block"; }
+
+    let completed = { 1: false, 2: false, 3: false };
+
+    function disableGiftCard(n) {
+      const cards = document.querySelectorAll('.gift-card');
+      if (cards[n - 1]) {
+        cards[n - 1].style.opacity = '0.5';
+        cards[n - 1].style.pointerEvents = 'none';
+        cards[n - 1].innerHTML += '<p style="color:#ff4d6d;font-size:12px">Completed ❤️</p>';
+      }
+    }
+
+    function finishGift(n) {
+      completed[n] = true;
+      disableGiftCard(n);
+      showPage("giftMenu");
+      if (completed[1] && completed[2] && completed[3]) {
+        document.getElementById("finalBtn").style.display = "block";
+      }
+    }
+
+    function finalPage() { showPage("final"); }
+
+    /* Basic runtime tests */
+    console.assert(typeof showPage === 'function', 'showPage missing');
+    console.assert(Array.isArray(quiz), 'quiz should be array');
+
+  </script>
+</body>
+
+</html>
